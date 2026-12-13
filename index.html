@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix Clone — Watch TV Shows & Movies</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#141414;color:#fff;font-family:"Segoe UI",system-ui,Arial,sans-serif}
+  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:30px;
+    padding:16px 4%;background:linear-gradient(rgba(0,0,0,.75),transparent)}
+  .logo{color:#e50914;font-size:30px;font-weight:900;letter-spacing:1px}
+  nav a{color:#e5e5e5;text-decoration:none;margin-right:18px;font-size:14px}
+  nav a:hover{color:#b3b3b3}
+  .avatar{margin-left:auto;width:34px;height:34px;border-radius:4px;background:linear-gradient(135deg,#e50914,#831010);
+    display:flex;align-items:center;justify-content:center;font-weight:800}
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:120px 4% 60px;
+    background:radial-gradient(ellipse at 75% 30%,rgba(229,9,20,.45),transparent 55%),
+               linear-gradient(100deg,#000 25%,rgba(0,0,0,.35)),linear-gradient(160deg,#3a0d12,#141414 70%)}
+  .hero .tag{color:#e50914;font-weight:800;letter-spacing:3px;font-size:13px}
+  .hero h1{font-size:clamp(42px,7vw,76px);margin:10px 0;max-width:640px;line-height:1.02}
+  .hero p{max-width:520px;font-size:17px;line-height:1.5;color:#e5e5e5}
+  .btns{margin-top:22px;display:flex;gap:12px}
+  .btn{border:0;border-radius:5px;padding:12px 30px;font-size:17px;font-weight:700;cursor:pointer}
+  .play{background:#fff;color:#000}.play:hover{background:rgba(255,255,255,.75)}
+  .info{background:rgba(109,109,110,.7);color:#fff}.info:hover{background:rgba(109,109,110,.4)}
+  .row{padding:8px 0 4px 4%}
+  .row h2{font-size:19px;margin:18px 0 10px}
+  .strip{display:flex;gap:8px;overflow-x:auto;padding:4px 4% 18px 0;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .card{flex:0 0 240px;height:135px;border-radius:6px;position:relative;cursor:pointer;
+    transition:transform .25s;display:flex;align-items:flex-end;padding:12px;font-weight:700;
+    text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .card:hover{transform:scale(1.07);z-index:2}
+  .card small{display:block;font-weight:400;font-size:12px;color:#ddd}
+  .top10{flex-basis:150px;height:190px;align-items:flex-end}
+  .rank{font-size:96px;font-weight:900;color:#141414;-webkit-text-stroke:3px #595959;line-height:.8;margin-right:-8px}
+  footer{color:#808080;padding:50px 4%;font-size:13px;line-height:2}
+  #toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#e50914;color:#fff;
+    padding:12px 24px;border-radius:6px;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NETFLIX</div>
+  <nav><a href="#">Home</a><a href="#trending">TV Shows</a><a href="#movies">Movies</a><a href="#top10">My List</a></nav>
+  <div class="avatar">V</div>
+</header>
+
+<section class="hero">
+  <div class="tag">N SERIES</div>
+  <h1>Cloud Heist</h1>
+  <p>A ragtag crew of DevOps engineers races to deploy one last release before the servers go dark.
+     Every pipeline is a gamble. Every rollback, a betrayal.</p>
+  <div class="btns">
+    <button class="btn play" onclick="play('Cloud Heist')">▶ Play</button>
+    <button class="btn info" onclick="play('Cloud Heist — more info coming soon')">ⓘ More Info</button>
+  </div>
+</section>
+
+<div id="rows"></div>
+<div id="toast"></div>
+<footer>
+  Netflix Clone UI · Built for learning · Deployed with Jenkins CI/CD · Docker · AWS EC2<br>
+  This is a front-end clone for educational purposes and is not affiliated with Netflix, Inc.
+</footer>
+
+<script>
+  var rows = [
+    {id:"trending", title:"Trending Now", items:[
+      ["Midnight Deploy","Thriller · 2026",210],["The Last Rollback","Drama · 2026",350],
+      ["Kubernetes Kingdom","Fantasy · 2025",265],["Zero Downtime","Action · 2026",15],
+      ["Silent Servers","Horror · 2025",190],["Pipeline","Crime · 2026",45]]},
+    {id:"movies", title:"Popular Movies", items:[
+      ["Docker Diaries","Comedy · 2025",160],["The Gitfather","Crime · 2024",30],
+      ["Merge Conflict","Romance · 2026",320],["404 Not Found","Mystery · 2025",230],
+      ["Infinite Loop","Sci-Fi · 2026",280],["Hotfix","Action · 2025",0]]},
+    {id:"top10", title:"Top 10 in India Today", top:true, items:[
+      ["Cloud Heist","",350],["Jenkins","",210],["EC2 Nights","",265],
+      ["The Container","",160],["Load Balancer","",45]]}
+  ];
+  var wrap = document.getElementById("rows");
+  rows.forEach(function(r){
+    var sec = document.createElement("section"); sec.className="row"; sec.id=r.id;
+    sec.innerHTML = "<h2>"+r.title+"</h2>";
+    var strip = document.createElement("div"); strip.className="strip";
+    r.items.forEach(function(it,i){
+      var card = document.createElement("div");
+      card.className = "card" + (r.top ? " top10" : "");
+      card.style.background = "linear-gradient(140deg,hsl("+it[2]+",75%,42%),hsl("+(it[2]+40)+",80%,16%))";
+      card.innerHTML = (r.top ? '<span class="rank">'+(i+1)+'</span>' : "") +
+        "<span>"+it[0]+(it[1] ? "<small>"+it[1]+"</small>" : "")+"</span>";
+      card.onclick = function(){ play(it[0]); };
+      strip.appendChild(card);
+    });
+    sec.appendChild(strip); wrap.appendChild(sec);
+  });
+  function play(title){
+    var t = document.getElementById("toast");
+    t.textContent = "▶ Now playing: " + title;
+    t.style.opacity = 1;
+    setTimeout(function(){ t.style.opacity = 0; }, 1800);
+  }
+</script>
+</body>
+</html>
