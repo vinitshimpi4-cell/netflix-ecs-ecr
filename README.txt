@@ -1,4 +1,4 @@
-NETFLIX CLONE ON AWS ECS FARGATE + ECR
+Netflix-style UI learning project ON AWS ECS FARGATE + ECR
 =======================================
 One YAML file creates all AWS infrastructure. The app itself is a
 Node.js/Express server (like NoteNest) serving your Netflix
@@ -8,7 +8,7 @@ behind an Application Load Balancer.
 FILES
 -----
 netflix-ecs.yaml  THE one file: CloudFormation template (20 resources)
-index.html        Netflix clone UI
+index.html        Netflix-style UI learning project page
 app.js            Express server: GET / serves index.html,
                   GET /health returns JSON (ALB health check)
 package.json      express dependency, npm start
@@ -58,7 +58,7 @@ netflix-clone-service > Update service > tick
 Wait ~2 minutes until 1/1 tasks running and target group healthy,
 then open AppUrl from CloudFormation Outputs:
   http://netflix-clone-alb-xxxxxxxx.ap-south-1.elb.amazonaws.com
-Netflix clone is live. Health check: <AppUrl>/health
+Netflix-style UI learning project is live. Health check: <AppUrl>/health
 
 UPDATES (CI/CD)
 ---------------
